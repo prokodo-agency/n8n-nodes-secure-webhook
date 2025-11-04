@@ -1,0 +1,74 @@
+{
+  "name": "@prokodo/n8n-nodes-secure-webhook",
+  "version": "0.0.1",
+  "description": "Hardened webhook trigger for n8n with HMAC/JWT (JWKS), replay protection, IP policies, mTLS proxy checks, per-IP rate limiting, Redis HA state, and audit export.",
+  "author": "prokodo <info@prokodo.com>",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "n8n",
+    "n8n-nodes",
+    "n8n-community-node",
+    "n8n-community-node-package",
+    "webhook",
+    "security",
+    "secure webhook",
+    "hmac",
+    "jwt",
+    "jwks",
+    "prokodo"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/prokodo-agency/n8n-nodes-secure-webhook.git"
+  },
+  "homepage": "https://www.prokodo.com",
+  "bugs": {
+    "url": "https://github.com/prokodo-agency/n8n-nodes-secure-webhook/issues"
+  },
+  "n8n": {
+    "nodes": [
+      "dist/nodes/Webhook/WebhookHmac.node.js",
+      "dist/nodes/Webhook/WebhookJwks.node.js",
+      "dist/nodes/Webhook/WebhookApiKey.node.js",
+      "dist/nodes/Webhook/WebhookCombo.node.js"
+    ],
+    "credentials": [
+      "dist/credentials/ApiKeyHeader.credentials.js",
+      "dist/credentials/HmacSharedSecret.credentials.js",
+      "dist/credentials/JwtJwks.credentials.js"
+    ]
+  },
+  "dependencies": {
+    "ioredis": "^5.4.1",
+    "ipaddr.js": "^2.1.0",
+    "jose": "^5.2.0",
+    "lru-cache": "^10.3.0",
+    "node-fetch": "^3.3.2"
+  },
+  "peerDependencies": {
+    "n8n-core": ">=1.88.0 <2",
+    "n8n-workflow": ">=1.88.0 <2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  },
+  "scripts": {
+    "build": "tsc && mkdir -p dist/nodes/Webhook && cp -f src/nodes/Webhook/*.{svg,png} dist/nodes/Webhook/ 2>/dev/null || true && cp -f src/credentials/*.{svg,png} dist/credentials/ 2>/dev/null || true",
+    "prepublishOnly": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
